@@ -1,0 +1,120 @@
+<!-- {% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Detection</title>
+
+    <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🩺 Skin Cancer Detection</h1>
+
+    <p class="subtitle">
+        Upload a dermoscopic skin image to predict the skin lesion using a deep learning model.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="upload-box">
+            <input type="file" name="image" accept="image/*" required>
+        </div>
+
+        <button type="submit">
+            Predict
+        </button>
+    </form>
+
+    {% if image_url %}
+    <div class="preview">
+        <h3>Uploaded Image</h3>
+        <img src="{{ image_url }}" alt="Uploaded Image">
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Prediction Result</h2>
+        <p><strong>{{ prediction }}</strong></p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html> -->
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Detection</title>
+
+    <link rel="stylesheet" href="{% static 'predictor/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🩺 Skin Cancer Detection</h1>
+
+    <p class="subtitle">
+        Upload a dermoscopic skin image to get the Top 3 AI predictions.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="upload-box">
+            <input type="file" name="image" accept="image/*" required>
+        </div>
+
+        <button type="submit">
+            Predict
+        </button>
+    </form>
+
+    {% if image_url %}
+    <div class="preview">
+        <h3>Uploaded Image</h3>
+        <img src="{{ image_url }}" alt="Uploaded Image">
+    </div>
+    {% endif %}
+
+    {% if predictions %}
+    <div class="result">
+        <h2>Top 3 Predictions</h2>
+
+        <table style="margin:auto; margin-top:15px;">
+            <tr>
+                <th style="padding:10px;">Rank</th>
+                <th style="padding:10px;">Disease</th>
+                <th style="padding:10px;">Confidence</th>
+            </tr>
+
+            {% for item in predictions %}
+            <tr>
+                <td style="padding:8px;">{{ forloop.counter }}</td>
+                <td style="padding:8px;">{{ item.class }}</td>
+                <td style="padding:8px;">{{ item.confidence }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
